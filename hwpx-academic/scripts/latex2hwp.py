@@ -593,6 +593,8 @@ def italic_gaps(out: str) -> str:
     # 1) a lone italic capital (not inside an upright 'rm' run)
     out = re.sub(r"(?:(?<=^)|(?<=[ {(]))(?<!rm )(?<!rm \{)([B-Z]) (?=(?:& )?(?:" + SPACED_OPS + r")(?: |$))",
                  r"\1 ` ", out)
+    # 1b) a lone italic capital touching a bracket or bar: 'P(B|A)', 'E[X]' overlap (render-verified, t16)
+    out = re.sub(r"(?:(?<=^)|(?<=[ {(\[|]))(?<!rm )(?<!rm \{)([B-Z]) (?=(?:left |right )?[()\[\]|](?: |$|\}))", r"\1 ` ", out)
     # 2) a closing brace of an accent / fraction / binomial / bold group
     res, i = [], 0
     for m in re.finditer(r"\} (?=(?:& )?(?:" + SPACED_OPS + r")(?: |$))", out):
