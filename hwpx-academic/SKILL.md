@@ -15,7 +15,7 @@ description: 한컴오피스 한글(.hwp/.hwpx) 문서를 만들고, 고치고, 
    - 실험·결과 보고서는 `examples/lab/`(표지·차례·CSV 표·하위 그림·단위·부록이 든 틀, `make_figs.py`로 그래프 생성)을, 논문·해설은 `examples/doc.md`를 틀로 삼는다.
 2. 빌드: `python scripts/build.py doc.md -o doc.hwpx [--preset paper|thesis|textbook|report]`
    - JSON 보고서의 `warnings`를 먼저 본다(정의 안 된 참조, 각주 정의 누락, 수식 변환 경고). `equations[]`에 LaTeX→한컴 스크립트 대응이 있다. `srcmap`은 한글 문단 번호 ↔ 원고 줄.
-3. 마무리·렌더·검사: `python scripts/finalize.py doc.hwpx -o doc_final.hwpx --pdf doc.pdf --png-dir png [--expect-pages N]`
+3. 마무리·렌더·검사: `python scripts/finalize.py doc.hwpx -o doc_final.hwpx --pdf doc.pdf --png-dir png [--expect-pages N]` — 본문보다 넓은 수식은 줄여 맞추고(`equations_shrunk`), 다음 문단 글자를 가로지르는 문단 테두리 선은 바로잡는다(`paragraph_borders_fixed`). 남이 만든 .hwpx에도 쓸 수 있다.
    - 쪽수 요청("3~4쪽")은 보통 본문 기준이다. 표지·차례 쪽은 따로 세고, 쪽수를 줄여야 하면 차례(`toc:`)를 빼는 것도 방법이다.
    - 제출처가 옛 형식만 받으면 `--hwp doc.hwp`를 더해 .hwp도 함께 저장한다(한컴이 직접 변환).
    - `toc:`가 있으면 한컴 렌더를 한 번 더 돌려 PDF에서 각 제목의 쪽을 찾아 차례의 쪽 번호를 채운다(보고서 `toc`에 제목→쪽). 쪽을 못 찾으면 `?`와 issue.

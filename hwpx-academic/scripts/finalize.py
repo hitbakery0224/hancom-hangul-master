@@ -104,6 +104,32 @@ def shrink_equations(src: Path, dst: Path, wide: dict, text_w: int, floor: float
     return done
 
 
+def fix_para_borders(src: Path, dst: Path) -> int:
+    """A paragraph border with visible lines and ignoreMargin="0" encloses the paragraph's spacing, so its
+    bottom line runs through the first line of the next paragraph (render-verified, t17). Turn margins off
+    and keep a small gap under the text. Returns how many border settings were changed (0: dst not written)."""
+    z = zipfile.ZipFile(src)
+    if "Contents/header.xml" not in z.namelist(): return 0
+    h = z.read("Contents/header.xml").decode("utf-8")
+    vis = {m.group(1) for m in re.finditer(r'<hh:borderFill id="(\d+)".*?</hh:borderFill>', h, re.S)
+           if re.search(r'<hh:(?:top|bottom)Border type="(?!NONE)', m.group(0))}
+    n = [0]
+    def fix(m):
+        b = m.group(0)
+        if m.group(1) not in vis or 'ignoreMargin="0"' not in b: return b
+        n[0] += 1
+        b = b.replace('ignoreMargin="0"', 'ignoreMargin="1"')
+        return re.sub(r'offsetBottom="(\d+)"', lambda o: f'offsetBottom="{max(int(o.group(1)), 300)}"', b)
+    h2 = re.sub(r'<hh:border borderFillIDRef="(\d+)"[^>]*>', fix, h)
+    if not n[0]: return 0
+    items = [(i, z.read(i.filename)) for i in z.infolist()]; z.close()
+    with zipfile.ZipFile(dst, "w") as o:
+        for it, d in items:
+            zi = zipfile.ZipInfo(it.filename, it.date_time); zi.compress_type = it.compress_type
+            o.writestr(zi, h2.encode("utf-8") if it.filename == "Contents/header.xml" else d)
+    return n[0]
+
+
 def toc_entries(secs: dict) -> list[str]:
     """Visible text before the tab of every paragraph that carries a TOC page placeholder."""
     out = []
@@ -216,6 +242,14 @@ def main():
     pdf = (a.pdf or out.with_suffix(".pdf")).resolve()
     if a.worker:  # isolated process so a hung Hancom can be killed by timeout
         print(json.dumps(hancom_pass(src, out, pdf, a.hwp), ensure_ascii=False)); return
+    borders_fixed = 0
+    bfix = out.with_name(out.stem + "_borders.hwpx")
+    try:
+        borders_fixed = fix_para_borders(src, bfix)
+    except Exception:  # noqa: BLE001 - an odd file is rendered as it is
+        borders_fixed = 0
+    src_orig = src
+    if borders_fixed: src = bfix
     secs = _sections(src)
     toc_issues, toc_info = [], None
     if any(TOC_MARK in x for x in secs.values()):
@@ -257,11 +291,14 @@ def main():
         if cur not in (src_used, src): cur.unlink(missing_ok=True)
     if src_used != src:
         src_used.unlink(missing_ok=True)
-    rep = {"ok": bool(han.get("ok")), "input": str(src), "output": str(out), "pdf": str(pdf), "hancom": han}
+    rep = {"ok": bool(han.get("ok")), "input": str(src_orig), "output": str(out), "pdf": str(pdf), "hancom": han}
     if toc_info is not None:
         rep["toc"] = toc_info
     if shrunk:
         rep["equations_shrunk"] = shrunk
+    if borders_fixed:
+        rep["paragraph_borders_fixed"] = borders_fixed
+        bfix.unlink(missing_ok=True)
     if han.get("ok"):
         rep["qa"] = qa(out, pdf, a.png_dir.resolve() if a.png_dir else None, a.dpi, a.expect_pages)
         rep["qa"]["issues"] = toc_issues + rep["qa"]["issues"]
