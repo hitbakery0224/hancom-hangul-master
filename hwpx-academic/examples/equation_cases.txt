@@ -1,0 +1,42 @@
+\frac{a+b}{c-d} + \dfrac{1}{2} + \tfrac12
+\sqrt{x^2+y^2} + \sqrt[3]{x}
+x_i^2 + x^{2n} + e^{-x^2/2} + a_{ij}
+\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+\int_0^\infty e^{-x}\,dx = 1
+\oint_C \mathbf{E}\cdot d\mathbf{l} = -\frac{d\Phi_B}{dt}
+\lim_{x \to 0} \frac{\sin x}{x} = 1
+\prod_{k=1}^{n} k = n!
+\iint_S f\,dA + \iiint_V g\,dV
+\Gamma(z) + \Delta x + \Omega + \Psi + \Lambda + \Theta + \Sigma + \Phi
+\alpha\beta\gamma\delta\epsilon\varepsilon\zeta\eta\theta\vartheta\kappa\lambda\mu\nu\xi\pi\rho\sigma\tau\phi\varphi\chi\psi\omega
+\left( \frac{a}{b} \right)^2 + \left[ x \right] + \left\{ y \right\} + \left| z \right|
+\left. \frac{df}{dx} \right|_{x=0}
+\langle \psi | H | \psi \rangle
+\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+\det \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc
+f(x) = \begin{cases} x & x \ge 0 \\ -x & x < 0 \end{cases}
+\begin{aligned} a &= b + c \\ d &= e + f \end{aligned}
+\hat{x} + \bar{y} + \vec{v} + \dot{q} + \ddot{q} + \tilde{n} + \overline{AB}
+\mathrm{d}x + \mathbf{F} = m\mathbf{a} + \mathcal{L} + \mathbb{R}
+\nabla \times \mathbf{B} = \mu_0 \mathbf{J} + \mu_0\epsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+\nabla^2 \phi = 0, \quad \partial_\mu F^{\mu\nu} = 0
+a \le b \ge c \ne d \approx e \equiv f \sim g \propto h
+x \in A, \; A \subset B, \; A \cup B, \; A \cap B, \; \emptyset, \; \forall x \exists y
+a \to b \Rightarrow c \Leftrightarrow d \mapsto e \leftarrow f
+\pm 1 \mp 2 \times 3 \div 4 \cdot 5 \cdots \ldots \infty
+\hbar \omega = E_2 - E_1, \quad \ell, \; \Re z, \; \Im z
+\sin\theta\cos\phi + \tan x + \log x + \ln x + \exp(x) + \max_i a_i
+\text{if } x > 0 \text{ then } y = 1
+S = k_B \ln W
+\binom{n}{k} = \frac{n!}{k!(n-k)!}
+\overbrace{a+b}^{n} + \underbrace{c+d}_{m}
+g_{\mu\nu} dx^\mu dx^\nu = -c^2 d\tau^2
+E = mc^2, \quad p^\mu = (E/c, \vec{p})
+\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}
+\int\!\!\int f + \int_{-\infty}^{+\infty} \mathrm{e}^{-ax^2} \mathrm{d}x = \sqrt{\frac{\pi}{a}}
+x' + y'' + f'(x) + 10^{-3}\,\mathrm{m}
+\rho(\nu,T) = \frac{8\pi h\nu^3}{c^3}\frac{1}{e^{h\nu/kT}-1}
+\mathrm{kg\,m/s^2} + \mathrm{Hz} + 3\,\mathrm{K}
+\text{에너지 } E \text{ 는 보존된다}
+\text{for all } x \in \mathbb{R}
+\sin^2\theta + \cos^2\theta = 1
